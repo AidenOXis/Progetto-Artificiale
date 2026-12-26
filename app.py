@@ -284,7 +284,7 @@ def draw_graph(G, title="Graph", pos=None, small=False,key=None):
     
     size = 300 if small else None
     fig = go.Figure(data=[edge_trace, node_trace], layout=go.Layout(title=title, margin=dict(t=20, b=20), height=size))
-    st.plotly_chart(fig, use_container_width=True,key = key)
+    st.plotly_chart(fig, width='stretch',key = key)
 
 def draw_suspicion_histogram(graph, title="Suspicion Histogram"):
     node_ids = list(graph.nodes())
@@ -374,7 +374,7 @@ Are you ready to watch artificial intelligence... solve a murder?
                 # 🔴 Check if simulation should stop early
             alive_nodes = [n for n in network.nodes if not network.graph.nodes[n]['is_victim']]
             if len(alive_nodes) <= 1:
-                st.warning(f"Tutti i nodi sono stati uccisi! La simulazione si ferma al turno {turn + 1}.")
+                st.warning(f"Almost everyone is dead. The simulation stops at turn {turn + 1}.")
                 break
 
         st.success(f"Simulation completed. Kira was node {kira.node}.")
@@ -446,7 +446,7 @@ Are you ready to watch artificial intelligence... solve a murder?
                 
                 with col2:
                     #st.markdown("#### 📊 Suspicion Histogram")
-                    st.plotly_chart(draw_suspicion_histogram(graph), use_container_width=True, key=f"suspicion_hist_{i}")
+                    st.plotly_chart(draw_suspicion_histogram(graph), width='stretch', key=f"suspicion_hist_{i}")
 
 
                 with col3:
