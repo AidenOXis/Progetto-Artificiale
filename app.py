@@ -113,7 +113,7 @@ class DetectiveL:
         score = 0
         data = self.network.graph.nodes[node]
 
-        if self.network.latest_victim and self.network.graph.has_edge(node, self.network.latest_victim):
+        if self.network.latest_victim is not None and self.network.graph.has_edge(node, self.network.latest_victim):
             score += 6
 
         declared = {t for (_, t) in data['declarations']}
